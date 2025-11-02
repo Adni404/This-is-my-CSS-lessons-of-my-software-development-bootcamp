@@ -1,0 +1,54 @@
+/* styles.css — French flag in pure CSS
+   The French flag has three vertical bands of equal width (blue, white, red)
+   with an overall aspect ratio of 2:3 (height:width). */
+
+:root {
+  --blue: #0055A4;  /* official navy blue */
+  --red:  #EF4135;  /* official red */
+}
+
+/* Page layout (not required for the flag itself) */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+.site {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  gap: 1rem;
+  text-align: center;
+}
+h1 { margin: 0.25rem 0 0.5rem; font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+.note { opacity: 0.8; font-size: 0.95rem; }
+
+/* The flag */
+.flag {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: min(90vw, 720px);   /* scales but caps at a comfortable size */
+  aspect-ratio: 3 / 2;       /* width : height = 3:2 */
+  border: 1px solid #00000020;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;         /* middle band color (white) */
+}
+
+/* Each vertical band */
+.band { height: 100%; }
+.band.blue  { background: var(--blue); }
+.band.white { background: white; }
+.band.red   { background: var(--red); }
+
+/* Optional: fallback for very old browsers without aspect-ratio support */
+@supports not (aspect-ratio: 1 / 1) {
+  .flag {
+    position: relative;
+    width: min(90vw, 720px);
+    height: calc(min(90vw, 720px) * 2 / 3); /* height = width * (2/3) */
+  }
+}

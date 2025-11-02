@@ -1,0 +1,14 @@
+/*external css file styling */
+
+h1{
+    color: brown;
+    text-align: center;
+    text-decoration: underline;
+}
+#the-frist-p {
+    color: blue;
+}
+.makes-text-big {
+    font-size: 20px;
+    background-color: antiquewhite;
+}

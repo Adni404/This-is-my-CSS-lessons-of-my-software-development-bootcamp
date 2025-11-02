@@ -1,0 +1,10 @@
+h1{
+/* hex */
+color: #ACAFFB;
+/* rgb */
+color: rgb(0, 255, 0)
+/* the name of the color */
+color: green;
+/*rgb alpha(transparacy) */
+color: rgba(0, 255, 0, 0.1);
+}

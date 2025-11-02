@@ -1,0 +1,11 @@
+h1{
+    background-color: blanchedalmond;
+    display: inline;
+}
+
+span{
+    background-color: purple;
+    color: white;
+    display: block;
+    margin: 5px;
+}
